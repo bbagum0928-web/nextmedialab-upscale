@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Next Media LAB 교육용 브라우저 AI 이미지 업스케일러"><title>AI 이미지 업스케일러 | Next Media LAB</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css"><script defer src="./app.js"></script></head>
+<body><header><div class="wrap brand"><img class="brand-logo" src="./assets/next-media-lab.png" width="877" height="124" alt="Next Media LAB"><span class="brand-note"><img src="./assets/classroom-label.png" width="324" height="108" alt="교육용 도구"></span></div></header>
+<main class="wrap">
+<section class="intro"><h1>AI 이미지 업스케일러</h1><p>사진과 그림을 2배 또는 4배로 확대해 보세요.</p><p class="privacy">회원가입이나 크레딧 없이 사용할 수 있어요. 이미지 처리는 내 기기에서 진행됩니다.</p></section>
+<div class="workspace">
+<section class="panel controls" aria-label="이미지 확대 설정">
+<h2>이미지 선택</h2>
+<div id="drop"><button type="button" id="choose">이미지 파일 선택</button><input type="file" id="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" hidden><p id="fileName">파일을 이곳에 끌어다 놓으세요.</p><small>JPG · PNG · WebP / 최대 15MB</small></div>
+<fieldset id="options"><legend>이미지 종류</legend><div class="choices"><label><input type="radio" name="mode" value="photo" checked><span>사진</span></label><label><input type="radio" name="mode" value="art"><span>일러스트</span></label></div><p id="modeNote" class="muted">사진은 AI가 살린 세부 표현을 그대로 적용합니다.</p>
+<div class="field-title" id="scaleTitle">확대 배율</div><div class="choices" role="group" aria-labelledby="scaleTitle"><label><input type="radio" name="scale" value="2" checked><span>2배</span></label><label><input type="radio" name="scale" value="4"><span>4배</span></label></div></fieldset>
+<button id="run" class="primary" disabled>AI로 확대하기</button>
+<button id="plain" class="secondary" disabled>일반 확대 <span>(AI 미사용)</span></button>
+<button id="cancel" class="secondary" hidden>작업 취소</button>
+<p id="sizeNote" class="muted"></p>
+</section>
+<section class="panel results" aria-labelledby="resultsTitle"><div class="result-head"><h2 id="resultsTitle">전후 비교</h2><span id="badge" hidden></span></div>
+<div id="preview" class="preview"><div id="empty"><img class="mascot" src="./assets/nekppo.jpg" alt="넥스트미디어랩 캐릭터 넥뽀" width="1254" height="1254"><p>이미지를 선택하면 이곳에 표시됩니다.</p></div><div id="stage" hidden><img id="before" alt="원본 이미지"><img id="after" alt="확대 이미지" hidden><div id="divider" hidden aria-hidden="true"></div></div><span id="beforeLabel" class="tag left" hidden>원본</span><span id="afterLabel" class="tag right" hidden>확대</span></div>
+<div id="comparison" hidden><label for="split">비교 손잡이</label><input type="range" id="split" min="0" max="100" value="50"><p class="muted">손잡이를 움직여 원본과 확대 결과를 비교하세요.</p></div>
+<dl class="sizes"><div><dt>원본 해상도</dt><dd id="originalSize">—</dd></div><div><dt>결과 해상도</dt><dd id="resultSize">—</dd></div></dl>
+<div id="progressBox" hidden><progress id="progress" max="100" aria-label="AI 확대 진행률"></progress></div>
+<p id="status" role="status" aria-live="polite"></p>
+<div class="downloads"><button id="png" disabled>PNG 저장</button><button id="jpg" disabled>JPG 저장</button></div>
+</section></div>
+<details><summary>큰 이미지가 처리되지 않을 때</summary><p>AI 확대는 원본 최대 100만 픽셀(2배) 또는 25만 픽셀(4배)까지 지원합니다. 원본을 작게 줄인 뒤 다시 시도하거나 ‘일반 확대’를 선택하세요. 일반 확대는 크기만 늘리며 결과에 ‘일반 확대’라고 표시됩니다.</p><p>일반 확대는 결과 최대 1,200만 픽셀, 가로·세로 각각 최대 4,096픽셀입니다. 투명한 이미지를 JPG로 저장하면 배경이 흰색으로 바뀝니다.</p></details>
+</main><footer class="wrap">Next Media LAB</footer></body></html>
